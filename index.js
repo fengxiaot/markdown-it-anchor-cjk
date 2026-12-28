@@ -9,13 +9,13 @@ const defaultSlugify = (s) =>
     .replace(/\s+/g, '-')
     .replace(/[^\w\-\u4e00-\u9fa5]/g, '');
 
-const cfg = hexo.config.markdown_it_anchor_cjk || {};
-
-hexo.extend.filter.register('markdown-it:renderer', (md) => {
-  md.use(anchor, {
-    level: cfg.level !== undefined ? cfg.level : 2,
-    slugify: defaultSlugify,
+module.exports = function markdownItAnchorCjk(md, opts = {}) {
+  const options = {
+    level: opts.level !== undefined ? opts.level : 2,
+    slugify: typeof opts.slugify === 'function' ? opts.slugify : defaultSlugify,
     uniqueSlugStartIndex:
-      cfg.uniqueSlugStartIndex !== undefined ? cfg.uniqueSlugStartIndex : 1,
-  });
-});
+      opts.uniqueSlugStartIndex !== undefined ? opts.uniqueSlugStartIndex : 1,
+  };
+
+  md.use(anchor, options);
+};

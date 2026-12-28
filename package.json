@@ -1,15 +1,12 @@
 {
   "name": "markdown-it-anchor-cjk",
   "version": "1.0.0",
-  "description": "Hexo plugin registering markdown-it-anchor with CJK-friendly slugify for hexo-renderer-markdown-it",
+  "description": "Standard markdown-it plugin wrapping markdown-it-anchor with CJK-preserving slugify",
   "main": "index.js",
-  "keywords": ["hexo", "hexo-plugin", "markdown-it-anchor", "cjk", "toc"],
+  "keywords": ["markdown-it", "markdown-it-plugin", "anchor", "cjk"],
   "license": "MIT",
-  "dependencies": {
-    "markdown-it-anchor": "^8.0.0"
-  },
   "peerDependencies": {
-    "hexo": ">=5.0.0",
+    "markdown-it": ">=10.0.0",
     "markdown-it-anchor": ">=10.0.0"
   }
 }
